@@ -140,6 +140,33 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
+<style id="ltb-css">
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
+width:100%;max-width:1140px;margin:14px auto 0;padding:0 16px;box-sizing:border-box;font-family:inherit;text-align:left}
+.ltb *{box-sizing:border-box}
+.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
+.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
+.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
+.ltb .ltb-chips::-webkit-scrollbar{height:4px}
+.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
+.ltb .ltb-chips::-webkit-scrollbar-track{background:transparent}
+.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
+.ltb .ltb-a:focus-visible{outline:2px solid var(--ltb-accent);outline-offset:2px}
+.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
+.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
+.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
+html[lang="en"] .ltb .ltb-ko,.ltb[data-lang="en"] .ltb-ko{display:none}
+html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
+@media (max-width:640px){
+ .ltb{margin-top:10px;padding:0 10px}
+ .ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}
+ .ltb .ltb-lbl{font-size:11px}
+ .ltb .ltb-a{font-size:12px;padding:6px 9px}
+}
+@media (max-width:420px){.ltb .ltb-lbl{display:none}}
+@media print{.ltb{display:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -156,6 +183,32 @@
     </nav>
   </div>
 </header>
+<!-- ltb:nav -->
+<nav class="ltb" id="ltb-nav" aria-label="미국 급여·근로 — 같은 시리즈 도구">
+<div class="ltb-in">
+<span class="ltb-lbl" data-ko="미국 급여·근로" data-en="US payroll"><span class="ltb-ko">미국 급여·근로</span><span class="ltb-en">US payroll</span></span>
+<div class="ltb-chips" id="ltb-chips">
+<a class="ltb-a" href="/payroll-change-workbench/" aria-current="page"><span class="ltb-ko">급여 정산</span><span class="ltb-en">Payroll</span></a>
+<a class="ltb-a" href="/w2-vs-1099-cost/"><span class="ltb-ko">W-2 vs 1099</span><span class="ltb-en">W-2 vs 1099</span></a>
+<a class="ltb-a" href="/dol-worker-classification/"><span class="ltb-ko">근로자 분류</span><span class="ltb-en">Worker test</span></a>
+<a class="ltb-a" href="/rsu-withholding-gap/"><span class="ltb-ko">RSU 갭</span><span class="ltb-en">RSU gap</span></a>
+<a class="ltb-a" href="/schedule-1a-w4/"><span class="ltb-ko">1-A 공제</span><span class="ltb-en">1-A & W-4</span></a>
+</div>
+<a class="ltb-a ltb-hub" href="/" data-ko-href="/" data-en-href="/en/"><span class="ltb-ko">전체 도구</span><span class="ltb-en">All tools</span></a>
+</div>
+</nav>
+<script>(function(){var n=document.getElementById('ltb-nav');if(!n)return;
+function pick(){var l=(document.documentElement.lang||'').toLowerCase();return l.indexOf('en')===0?'en':'ko';}
+function apply(){var g=pick();n.setAttribute('data-lang',g);
+var t=n.querySelector('.ltb-lbl');if(t){var k=t.getAttribute('data-ko'),e=t.getAttribute('data-en');t.textContent=g==='en'?e:k;n.setAttribute('aria-label',(g==='en'?e:k)+' — related tools');}
+var as=n.querySelectorAll('a[data-en-href]');for(var i=0;i<as.length;i++){as[i].setAttribute('href',g==='en'?as[i].getAttribute('data-en-href'):as[i].getAttribute('data-ko-href'));}
+var c=document.getElementById('ltb-chips'),a=c&&c.querySelector('[aria-current="page"]');if(a&&c.scrollWidth>c.clientWidth+4){c.scrollLeft=Math.max(0,a.offsetLeft-(c.clientWidth-a.offsetWidth)/2);}}
+apply();
+try{new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}
+document.addEventListener('click',function(){setTimeout(apply,40);},true);
+document.addEventListener('DOMContentLoaded',apply);window.addEventListener('load',apply);
+})();</script>
+<!-- /ltb:nav -->
 
 <main id="top" class="wrap">
 
