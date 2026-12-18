@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loodatools.com/payroll-change-workbench/sitemap.xml

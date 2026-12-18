@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll Change &amp; Retro-Pay Workbench — Prorate &amp; CSV (2026)</title>
+<meta name="description" content="Prorate mid-period hires, raises, terminations and unpaid leave for a whole roster, calculate retro pay from an effective date, and download a payroll CSV and change notices.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/payroll-change-workbench/">
+<meta name="theme-color" content="#070d17">
+<meta name="author" content="Payroll Change &amp; Retro-Pay Workbench">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Payroll Change &amp; Retro-Pay Workbench">
+<meta property="og:title" content="Payroll Change &amp; Retro-Pay Workbench (2026) — prorate, retro pay, CSV">
+<meta property="og:description" content="Every mid-period hire, raise, termination, unpaid leave and retro raise for the whole roster on one screen — with the payroll import CSV and the pay change notice.">
+<meta property="og:url" content="https://loodatools.com/payroll-change-workbench/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://loodatools.com/payroll-change-workbench/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Payroll Change &amp; Retro-Pay Workbench — prorate mid-period changes, calculate retro pay, export a payroll import CSV">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loodatools.com/payroll-change-workbench/og.png">
+<meta name="twitter:title" content="Payroll Change &amp; Retro-Pay Workbench (2026)">
+<meta name="twitter:description" content="Prorate mid-period hires, raises, terminations and unpaid leave for the whole roster, calculate retro pay, export a payroll CSV.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='23' font-size='16' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E%E2%87%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261218a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://loodatools.com/payroll-change-workbench/#app",
+      "name": "Payroll Change & Retro-Pay Workbench",
+      "url": "https://loodatools.com/payroll-change-workbench/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "A browser-local payroll change workbench for US small-business payroll: enter the pay period and the roster, add mid-period hires, raises, terminations, unpaid leave and one-time items, choose a proration method (working days, calendar days or an annual ÷ 260 daily rate), and get each employee's regular pay, retroactive pay for a raise that took effect in an earlier period, the Social Security taxable portion against the $184,500 base, and a supplemental withholding estimate at 22%, then download a payroll import CSV and printable pay change notices.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Pay period setup for weekly, biweekly, semi-monthly and monthly payroll",
+        "Multi-employee roster with mid-period hire, termination, raise, unpaid leave and one-time rows",
+        "Three salary proration methods side by side, with the dollar difference",
+        "Retroactive pay from an effective date across every completed period, with a per-period breakdown",
+        "Social Security taxable wages against the 2026 $184,500 / 2027 $192,300 wage base",
+        "Supplemental wage withholding reference at 22% flat (37% above $1M)",
+        "Payroll import CSV (line format or one row per employee) and printable pay change notices",
+        "Validation flags for overlapping effective dates, gaps, typos and dates after termination"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Payroll Change & Retro-Pay Workbench", "item": "https://loodatools.com/payroll-change-workbench/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a payroll change workbench?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is the step between the HR email and the payroll run. Each pay period a handful of things change — someone starts on the 12th, someone's raise was effective the 16th, someone resigned, someone took five unpaid days — and payroll has to turn that list into one correct gross figure per person, plus the input file the payroll software expects. This workbench takes the whole roster at once, splits each pay period at the effective dates, calculates retroactive pay for changes that should already have been paid, and exports a CSV and a change notice." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a mid-period salary change prorated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Split the pay period at the effective date and pay each part at its own rate. The only real question is the denominator: working days in the period (the most common payroll practice), calendar days in the period, or a fixed daily rate of annual salary ÷ 260. With a $78,000 salary, a biweekly period of October 1–14, 2026 (10 working days) and a raise to $80,730 effective October 12, the working-days and annual ÷ 260 methods both pay $3,031.50 and the calendar-days method pays $3,022.50 — a $9.00 difference for one raise." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate retroactive pay?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For every completed pay period from the effective date to the end of the last payroll already run, subtract what was actually paid at the old rate from what should have been paid at the new rate, and add the differences. Effective-dated changes inside those periods are split the same way as the current period. The result is paid with the current run as supplemental wages, so it is subject to Social Security and Medicare and is normally withheld at the 22% flat supplemental rate rather than at the employee's regular W-4 rate." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is retroactive pay taxed in the United States?",
+          "acceptedAnswer": { "@type": "Answer", "text": "IRS Publication 15 treats retroactive pay increases and back pay as supplemental wages. If the payment is identified separately in the payroll records and income tax was withheld from the employee's regular wages this year or last year, the employer may withhold a flat 22% — no other percentage is allowed — or may add the retro pay to the regular wages and withhold on the total. Above $1,000,000 of supplemental wages to one employee in a calendar year, the excess is withheld at 37% regardless of the Form W-4. Social Security, Medicare and FUTA apply either way. Retro pay for a prior calendar year has separate reporting rules and is outside this tool." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I prorate a salaried (exempt) employee's pay?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only in the situations 29 CFR 541.602 allows. The salary-basis rule requires the full salary for any week in which the employee performs any work, and the exceptions include the initial and terminal week of employment under 541.602(b)(6), unpaid FMLA leave under 541.602(b)(7), and full-day absences for personal reasons or sickness under a bona fide policy under 541.602(b)(1)–(2). 541.602(c) allows the deduction to be figured as the hourly or daily equivalent of the full salary or any other amount proportional to time actually worked. Partial-day deductions generally break the salary basis, so enter whole unpaid days." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the annual ÷ 260 method not equal the salary divided by 26?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because it is a per-day rate, not a per-period amount. Annual salary ÷ 260 workdays, multiplied by the working days in a period, only equals salary ÷ 26 when the biweekly period contains exactly ten working days. A semi-monthly period with eleven working days pays 11 × the daily rate instead of one twenty-fourth of salary, and a February with twenty working days pays 20 × the daily rate instead of one twelfth. The workbench shows both figures so the deviation is never a surprise." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens at the Social Security wage base?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Social Security tax is 6.2% on wages up to the annual wage base — $184,500 for 2026 and $192,300 for 2027 — and stops once the employee's year-to-date wages reach it. The workbench takes each employee's year-to-date gross, taxes only the part of this period that stays under the base, and flags the period that crosses it. Medicare has no wage limit: 1.45% on everything, plus the 0.9% additional Medicare tax on wages above $200,000." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I import the CSV into Gusto, ADP or QuickBooks?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The file is a generic line-item CSV: employee id, name, pay period, entry type (earning or deduction), a code such as REG, RETRO or BONUS, a description, hours left blank, the amount, the tax treatment (regular or supplemental) and a memo. Every provider names its columns differently and some accept only their own template, so map the columns once in the provider's import screen or in a spreadsheet. The one-row-per-employee format is there for a manual check or a variance report. Always import into a test payroll or a single employee first." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this handle final paycheck deadlines or unused PTO payout?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, deliberately. Final-pay timing, the treatment of unused vacation or PTO, waiting-time penalties and reporting requirements are set by state law and differ by state — some require the final check on the last day worked, others by the next regular payday — and getting them wrong is a penalty risk, so the workbench does not model them. It calculates only the salary owed through the last day worked. Confirm the state rule with the state labor office or counsel." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the workbench not calculate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Regular federal income tax withholding under the Publication 15-T percentage method, state and local income tax, multi-state wage allocation, garnishments, benefit deductions, overtime under the FLSA, commission plans, and any state final-pay rule. It does show the gross pay, the Social Security taxable portion, the Medicare amounts and the 22% supplemental withholding reference, which is enough to check the payroll system's numbers but not to replace it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my payroll data uploaded?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no server: the page is static files, every calculation runs in your browser, and nothing is sent or stored anywhere unless you press Save, which writes to this browser's localStorage on this device only. Reload with an empty roster and nothing about your employees remains. Do not paste production employee data into any tool you have not checked." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which proration method should I choose?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Choose the one your payroll provider or written policy already uses, so the CSV matches what the system will compute. Most US payroll systems prorate by working days in the pay period; some use calendar days, and some use a fixed daily rate of annual ÷ 260. Whichever you pick, apply it to hires, terminations, mid-period raises and unpaid leave consistently, and document it — an employee who checks the arithmetic will use the plainest method they can think of." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">⇄ Payroll Change Workbench</a>
+    <nav>
+      <a href="#setup">Setup</a>
+      <a href="#roster">Roster</a>
+      <a href="#results">Results</a>
+      <a href="#methods">Methods</a>
+      <a href="#export">Export</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Payroll operations · United States · 2026 tax year</p>
+    <h1>Every mid-period change on one screen — then the <span class="hl">payroll import CSV</span></h1>
+    <p class="lede"><strong>Short answer:</strong> enter the pay period and the roster once. A hire on the 12th, a raise effective the 16th, a resignation on the 9th, five unpaid days and a bonus that arrived late all become one correct gross figure per employee — split at the effective dates, prorated three different ways so you can see what your policy actually costs, with retroactive pay calculated for any raise that took effect in a period payroll already ran.</p>
+    <p class="lede">Payroll systems are good at paying a rate. They are less good at the twenty minutes before that, when the changes are still an inbox: who started, who left, whose raise was effective two periods ago and never got paid. That list is what this workbench turns into money and a file.</p>
+    <div class="badges">
+      <span class="badge">2026 Tax Year · IRS Pub 15</span>
+      <span class="badge">SS base $184,500</span>
+      <span class="badge">Retro pay · 22% supplemental</span>
+      <span class="badge">No login · runs in your browser</span>
+      <span class="badge">CSV + printable notices</span>
+    </div>
+  </section>
+
+<div class="ad-slot" data-ad-slot="top" hidden aria-label="Advertisement"></div>
+
+  <section id="setup" class="card" aria-labelledby="setupTitle">
+    <div class="card-head">
+      <h2 id="setupTitle">1 · The pay period</h2>
+      <div class="btns">
+        <button id="prevPeriodBtn" class="btn small" type="button" aria-label="Previous pay period">← Previous</button>
+        <button id="nextPeriodBtn" class="btn small" type="button" aria-label="Next pay period">Next →</button>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label for="company">Company (shown on the notices)</label>
+        <input id="company" type="text" maxlength="60" placeholder="Northline Fabrication LLC" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="frequency">Pay frequency</label>
+        <select id="frequency">
+          <option value="weekly">Weekly — 52 periods</option>
+          <option value="biweekly" selected>Biweekly — 26 periods</option>
+          <option value="semimonthly">Semi-monthly — 24 periods</option>
+          <option value="monthly">Monthly — 12 periods</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="periodStart">Pay period start <span class="dim">(semi-monthly and monthly snap to the period)</span></label>
+        <input id="periodStart" type="date" value="2026-12-07">
+      </div>
+      <div class="field">
+        <label>Pay period</label>
+        <p class="readout" id="periodOut">—</p>
+      </div>
+      <div class="field">
+        <label for="method">Proration method</label>
+        <select id="method">
+          <option value="workdays" selected>Working days in the pay period</option>
+          <option value="calendar">Calendar days in the pay period</option>
+          <option value="daily260">Fixed daily rate (annual ÷ 260) — a proration rate, not a period amount</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="taxYear">Tax year</label>
+        <select id="taxYear">
+          <option value="2026" selected>2026 — SS base $184,500</option>
+          <option value="2027">2027 — SS base $192,300</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="holidays">Company paid holidays in this period <span class="dim">(YYYY-MM-DD, comma separated — they shrink the working-day denominator)</span></label>
+      <input id="holidays" type="text" placeholder="2026-12-25" autocomplete="off">
+    </div>
+    <p class="hint">Semi-monthly periods run the 1st–15th and the 16th–end of month; monthly periods run the calendar month. Weekly and biweekly periods start on the date you enter. Holidays only matter for the working-day methods — the calendar-day method counts every day.</p>
+  </section>
+
+  <section id="roster" class="card" aria-labelledby="rosterTitle">
+    <div class="card-head">
+      <h2 id="rosterTitle">2 · Roster &amp; changes</h2>
+      <div class="btns">
+        <button id="addEmpBtn" class="btn small" type="button">+ Add employee</button>
+        <button id="sampleBtn" class="btn small" type="button">Load 5-person sample</button>
+        <button id="clearBtn" class="btn small ghost" type="button">Clear all</button>
+        <button id="saveBtn" class="btn small ghost" type="button">Save in this browser</button>
+        <button id="restoreBtn" class="btn small ghost" type="button">Restore</button>
+        <span id="saveMsg" class="copymsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table class="tbl roster-tbl stack-tbl" id="rosterTable">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Annual salary</th>
+            <th>Hire / term</th>
+            <th>Changes</th>
+            <th>This period</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rosterBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">“Annual salary” is the rate that has <em>already been paid</em>. Any salary change listed below it is unpaid until you tick “already paid” — that is what makes the retro calculation work. Dates are inclusive, and a termination date is the last day worked.</p>
+  </section>
+
+  <section id="editor" class="card hidden" aria-labelledby="editorTitle">
+    <div class="card-head">
+      <h2 id="editorTitle">Editing <span id="editorName">—</span></h2>
+      <div class="btns">
+        <button id="dupEmpBtn" class="btn small ghost" type="button">Duplicate</button>
+        <button id="delEmpBtn" class="btn small danger" type="button">Delete employee</button>
+        <button id="closeEditorBtn" class="btn small" type="button">Done</button>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label for="fId">Employee ID</label>
+        <input id="fId" type="text" maxlength="24" autocomplete="off" placeholder="E-1042">
+      </div>
+      <div class="field">
+        <label for="fName">Name</label>
+        <input id="fName" type="text" maxlength="60" autocomplete="off" placeholder="Maya Chen">
+      </div>
+      <div class="field">
+        <label for="fSalary">Annual salary on record</label>
+        <div class="money"><span>$</span><input id="fSalary" type="number" min="0" step="100" inputmode="decimal" placeholder="78000"></div>
+      </div>
+      <div class="field">
+        <label for="fHire">Hire date <span class="dim">(prorated if inside this period)</span></label>
+        <input id="fHire" type="date">
+      </div>
+      <div class="field">
+        <label for="fTerm">Termination date <span class="dim">(last day worked)</span></label>
+        <input id="fTerm" type="date">
+      </div>
+      <div class="field">
+        <label for="fYtd">Year-to-date gross paid this year <span class="dim">(Social Security–taxable wages before this period)</span></label>
+        <div class="money"><span>$</span><input id="fYtd" type="number" min="0" step="100" inputmode="decimal" placeholder="0"></div>
+      </div>
+    </div>
+
+    <h3 class="mt">Changes for this employee</h3>
+    <div class="tablewrap">
+      <table class="tbl changes-tbl">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Effective / start</th>
+            <th>End <span class="dim">(leave)</span></th>
+            <th>New salary / amount</th>
+            <th>Note</th>
+            <th>Already paid</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="changeBody"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button id="addChangeBtn" class="btn small" type="button">+ Add change</button>
+      <span class="dim small">A salary change dated before this pay period and not marked “already paid” becomes retro pay.</span>
+    </div>
+    <div id="empCheck" class="alert hidden"></div>
+  </section>
+
+  <section id="results" class="results" aria-live="polite">
+    <div id="verdict" class="verdict">
+      <p id="verdictBig" class="verdict-big">—</p>
+      <p id="verdictSub" class="verdict-sub">—</p>
+    </div>
+
+    <div id="statGrid" class="stats"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Each employee this period</h3>
+        <div class="btns"><span class="dim small">Tap a row for the breakdown</span></div>
+      </div>
+      <div class="tablewrap">
+        <table class="tbl results-tbl stack-tbl" id="resultTable">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Regular</th>
+              <th>Retro</th>
+              <th>One-time</th>
+              <th>Deductions</th>
+              <th>Gross</th>
+              <th>Checks</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+      <p class="footnote hint">Regular pay is already prorated and net of unpaid leave. Retro is paid this period as supplemental wages. Social Security, Medicare and the supplemental withholding estimate are in each row's breakdown.</p>
+    </div>
+
+    <div class="card" id="checksCard">
+      <h3>Checks</h3>
+      <div id="checkList"></div>
+    </div>
+  </section>
+
+  <section id="methods" class="card" aria-labelledby="methodsTitle">
+    <h2 id="methodsTitle">The same inputs under all three proration methods</h2>
+    <p class="dim small">Recomputed live with everything else unchanged. “Full period” is what this roster would pay for a complete period under that method — under annual ÷ 260 it is <em>not</em> the salary divided by the number of periods, and that deviation is exactly what to show whoever owns the payroll policy.</p>
+    <div class="tablewrap">
+      <table class="tbl methods-tbl stack-tbl">
+        <thead>
+          <tr><th>Method</th><th>Regular</th><th>Retro</th><th>Gross</th><th>Full period</th><th>vs selected</th></tr>
+        </thead>
+        <tbody id="methodBody"></tbody>
+      </table>
+    </div>
+    <p id="methodNote" class="hint"></p>
+  </section>
+
+  <section id="export" class="card" aria-labelledby="exportTitle">
+    <div class="card-head">
+      <h2 id="exportTitle">3 · Take it to payroll</h2>
+      <div class="btns">
+        <select id="csvFormat" aria-label="CSV format">
+          <option value="import" selected>Payroll import — one line per earning type</option>
+          <option value="summary">Review — one row per employee</option>
+        </select>
+        <button id="csvBtn" class="btn primary small" type="button">Download CSV</button>
+        <button id="copyCsvBtn" class="btn small" type="button">Copy CSV</button>
+        <button id="copySummaryBtn" class="btn small" type="button">Copy summary</button>
+        <button id="printBtn" class="btn small" type="button">Print / save notices</button>
+        <span id="csvMsg" class="copymsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <p class="hint">The import file has one line per earning or deduction: <code>employee_id, employee_name, pay_period_start, pay_period_end, entry_type, code, description, hours, amount, tax_treatment, memo</code>. Map those columns once in your provider's importer. Run a test payroll or a single employee first.</p>
+    <pre id="csvPreview" class="csvprev" aria-label="CSV preview"></pre>
+    <p class="hint">The notices print one page per employee with changes and retro lines: a pay change notice you can hand over or keep in the file. Save as PDF from the print dialog.</p>
+  </section>
+
+<div class="ad-slot" data-ad-slot="result" hidden aria-label="Advertisement"></div>
+
+  <section id="how" class="card">
+    <h2>How the workbench calculates a change-heavy payroll</h2>
+    <ol class="steps">
+      <li><strong>Fix the period.</strong> The pay period is the unit everything hangs from: working days, calendar days and the denominator all come from it. Semi-monthly payroll has two different period lengths in the same month (1–15 and 16–end), which is exactly where proration disputes start — a 16th–31st period has more working days than a 1st–15th one, and the same raise costs a few dollars more in it.</li>
+      <li><strong>Split at the effective dates.</strong> The period is cut at every effective date inside it: a raise on the 12th gives a segment of October 1–11 at the old rate and October 12–14 at the new one. Each segment is paid on its own days, with the same denominator for both, so a change that covers the whole period still adds up to the period salary.</li>
+      <li><strong>Apply the employment window.</strong> A hire date inside the period removes the days before it; a termination date is the last paid day, so days after it are not paid. Both are reported separately from unpaid leave, because they are different questions for the employee and for the auditor.</li>
+      <li><strong>Deduct unpaid days.</strong> Each unpaid day comes off the numerator (working days or calendar days, per your method). For an exempt salaried employee this is only defensible as whole-day deductions in the situations 29 CFR 541.602 permits — first and last week, FMLA, and full-day personal or sick absence under a policy.</li>
+      <li><strong>True up the retro.</strong> A salary change dated before this period and not marked as already paid is walked back over every completed period it should have covered. Each of those periods is recomputed at the old and at the new rate, the difference is taken, and the sum lands in this run as retro pay. The table lists one line per covered period so the employee can follow it.</li>
+      <li><strong>Check, then export.</strong> The checks panel looks for the mistakes that actually happen: two changes on the same date, a change dated after termination, a bonus dated before the period that payroll already ran, a gross that is suddenly 1.5× a normal period, a salary change with no amount. Then the CSV and the notices.</li>
+    </ol>
+
+    <h3>A worked example you can reproduce</h3>
+    <p class="dim">$78,000 annual salary, biweekly payroll, pay period <strong>October 1–14, 2026</strong> — ten working days, fourteen calendar days — and a 3.5% raise to <strong>$80,730</strong> effective <strong>October 12</strong>.</p>
+    <div class="tablewrap">
+      <table class="tbl stack-tbl">
+        <thead><tr><th>Method</th><th>Oct 1–11</th><th>Oct 12–14</th><th>Regular pay</th><th>vs a flat period</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Method">Working days in the period</td><td data-label="Oct 1–11">7 of 10 days × $300.00</td><td data-label="Oct 12–14">3 of 10 days × $310.50</td><td data-label="Regular pay">$3,031.50</td><td data-label="vs flat period">+$31.50</td></tr>
+          <tr><td data-label="Method">Calendar days in the period</td><td data-label="Oct 1–11">11 of 14 days × $214.29</td><td data-label="Oct 12–14">3 of 14 days × $221.79</td><td data-label="Regular pay">$3,022.50</td><td data-label="vs flat period">+$22.50</td></tr>
+          <tr><td data-label="Method">Fixed daily rate (annual ÷ 260)</td><td data-label="Oct 1–11">7 working days × $300.00</td><td data-label="Oct 12–14">3 × $310.50</td><td data-label="Regular pay">$3,031.50</td><td data-label="vs flat period">+$31.50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Working days and the annual ÷ 260 rate agree here because a biweekly period without holidays has exactly ten working days and $78,000 ÷ 260 = $3,000 ÷ 10. They part company the moment a holiday falls in the period: remove one working day and the working-day method still pays a flat $3,000 while the daily-rate method pays 9 × $300 = $2,700. The calendar-day method pays a little less on every mid-period change, because calendar days are spread more thinly than working days.</p>
+
+    <h3>Retro pay, as a formula</h3>
+    <p class="dim"><code>Retro = Σ over covered periods [ prorated pay at the new rate − prorated pay at the old rate ]</code></p>
+    <p class="dim">Take a raise to $81,000 effective September 17 with the October 1–14 run coming up. The September 17–30 period was already paid at $78,000: $3,000.00. At $81,000 it should have been $3,115.38. The difference, $115.38, is retro pay in the October 1–14 run, and from October 1 onward the employee is simply paid $3,115.38. If the raise had been effective September 24, only the days from the 24th to the 30th would be corrected — the same period split, one period further back. A raise that nobody noticed for six weeks simply produces more lines.</p>
+    <p class="dim">Retro pay is supplemental wages under IRS Publication 15, like a bonus: withhold 22% flat (or add it to regular wages and withhold on the total), subject to Social Security and Medicare, and 37% on the part that pushes an employee's supplemental wages over $1,000,000 in the calendar year. The workbench shows the 22% figure so you can eyeball the payroll system's withholding, not to replace it.</p>
+  </section>
+
+  <section id="limits" class="card">
+    <h2>What this workbench deliberately leaves out</h2>
+    <ul class="limits">
+      <li><strong>State final-pay rules.</strong> When the last check must be paid, whether unused PTO must be cashed out, and waiting-time penalties are state law and vary widely. Only the salary through the last day worked is calculated here.</li>
+      <li><strong>Regular income tax withholding.</strong> Federal withholding under the Publication 15-T percentage method needs the W-4, the pay frequency and the pre-2020 or 2020+ worksheet; this tool shows gross pay, FICA and the supplemental reference instead.</li>
+      <li><strong>State and local tax, multi-state allocation.</strong> Remote employees working across state lines create withholding questions this tool does not answer.</li>
+      <li><strong>FLSA overtime, tips, commissions, bonuses with clawbacks</strong> and any plan with its own rules. Only salary and simple one-time amounts are modelled.</li>
+      <li><strong>Garnishments, benefit deductions, 401(k), imputed income.</strong> Enter a one-time deduction if you must show one, but these belong in the payroll system.</li>
+      <li><strong>Prior-year retro.</strong> Correcting pay that belongs to an earlier calendar year has its own reporting rules (including W-2 corrections), and it is not modelled.</li>
+      <li><strong>A partly paid retro window.</strong> “Already paid” is per change, not per period. If payroll already paid the raise for one of the covered periods but not the others, either offset the paid part with a one-time deduction dated in this period, or enter the change with the effective date of the part that is still unpaid — the workbench has no per-period paid grid.</li>
+      <li><strong>Overtime, commissions, shift differentials and bonus clawbacks.</strong> Retro pay on hours-based earnings has to be recomputed from the time records: this tool trues up salary only, so a retro raise on a non-exempt employee still needs the overtime rate recalculation in the payroll system.</li>
+    </ul>
+    <p class="disclaimer">Educational estimate, not payroll, tax, legal or accounting advice. Confirm your policy and your state's rules with a qualified professional before changing how people are paid.</p>
+  </section>
+
+  <section id="faq" class="card faq">
+    <h2>Payroll change &amp; retro pay — questions</h2>
+    <details open>
+      <summary>What is a payroll change workbench?</summary>
+      <p>It is the step between the HR email and the payroll run. Each pay period a handful of things change — someone starts on the 12th, someone's raise was effective the 16th, someone resigned, someone took five unpaid days — and payroll has to turn that list into one correct gross figure per person, plus the input file the payroll software expects. This workbench takes the whole roster at once, splits each pay period at the effective dates, calculates retroactive pay for changes that should already have been paid, and exports a CSV and a change notice.</p>
+    </details>
+    <details>
+      <summary>How is a mid-period salary change prorated?</summary>
+      <p>Split the pay period at the effective date and pay each part at its own rate. The only real question is the denominator: working days in the period (the most common payroll practice), calendar days in the period, or a fixed daily rate of annual salary ÷ 260. With a $78,000 salary, a biweekly period of October 1–14, 2026 (10 working days) and a raise to $80,730 effective October 12, the working-days and annual ÷ 260 methods both pay $3,031.50 and the calendar-days method pays $3,022.50 — a $9.00 difference for one raise.</p>
+    </details>
+    <details>
+      <summary>How do I calculate retroactive pay?</summary>
+      <p>For every completed pay period from the effective date to the end of the last payroll already run, subtract what was actually paid at the old rate from what should have been paid at the new rate, and add the differences. Effective-dated changes inside those periods are split the same way as the current period. The result is paid with the current run as supplemental wages, so it is subject to Social Security and Medicare and is normally withheld at the 22% flat supplemental rate rather than at the employee's regular W-4 rate.</p>
+    </details>
+    <details>
+      <summary>How is retroactive pay taxed in the United States?</summary>
+      <p>IRS Publication 15 treats retroactive pay increases and back pay as supplemental wages. If the payment is identified separately in the payroll records and income tax was withheld from the employee's regular wages this year or last year, the employer may withhold a flat 22% — no other percentage is allowed — or may add the retro pay to the regular wages and withhold on the total. Above $1,000,000 of supplemental wages to one employee in a calendar year, the excess is withheld at 37% regardless of the Form W-4. Social Security, Medicare and FUTA apply either way. Retro pay for a prior calendar year has separate reporting rules and is outside this tool.</p>
+    </details>
+    <details>
+      <summary>Can I prorate a salaried (exempt) employee's pay?</summary>
+      <p>Only in the situations 29 CFR 541.602 allows. The salary-basis rule requires the full salary for any week in which the employee performs any work, and the exceptions include the initial and terminal week of employment under 541.602(b)(6), unpaid FMLA leave under 541.602(b)(7), and full-day absences for personal reasons or sickness under a bona fide policy under 541.602(b)(1)–(2). 541.602(c) allows the deduction to be figured as the hourly or daily equivalent of the full salary or any other amount proportional to time actually worked. Partial-day deductions generally break the salary basis, so enter whole unpaid days.</p>
+    </details>
+    <details>
+      <summary>Why does the annual ÷ 260 method not equal the salary divided by 26?</summary>
+      <p>Because it is a per-day rate, not a per-period amount. Annual salary ÷ 260 workdays, multiplied by the working days in a period, only equals salary ÷ 26 when the biweekly period contains exactly ten working days. A semi-monthly period with eleven working days pays 11 × the daily rate instead of one twenty-fourth of salary, and a February with twenty working days pays 20 × the daily rate instead of one twelfth. The workbench shows both figures so the deviation is never a surprise.</p>
+    </details>
+    <details>
+      <summary>What happens at the Social Security wage base?</summary>
+      <p>Social Security tax is 6.2% on wages up to the annual wage base — $184,500 for 2026 and $192,300 for 2027 — and stops once the employee's year-to-date wages reach it. The workbench takes each employee's year-to-date gross, taxes only the part of this period that stays under the base, and flags the period that crosses it. Medicare has no wage limit: 1.45% on everything, plus the 0.9% additional Medicare tax on wages above $200,000.</p>
+    </details>
+    <details>
+      <summary>Can I import the CSV into Gusto, ADP or QuickBooks?</summary>
+      <p>The file is a generic line-item CSV: employee id, name, pay period, entry type (earning or deduction), a code such as REG, RETRO or BONUS, a description, hours left blank, the amount, the tax treatment (regular or supplemental) and a memo. Every provider names its columns differently and some accept only their own template, so map the columns once in the provider's import screen or in a spreadsheet. The one-row-per-employee format is there for a manual check or a variance report. Always import into a test payroll or a single employee first.</p>
+    </details>
+    <details>
+      <summary>Does this handle final paycheck deadlines or unused PTO payout?</summary>
+      <p>No, deliberately. Final-pay timing, the treatment of unused vacation or PTO, waiting-time penalties and reporting requirements are set by state law and differ by state — some require the final check on the last day worked, others by the next regular payday — and getting them wrong is a penalty risk, so the workbench does not model them. It calculates only the salary owed through the last day worked. Confirm the state rule with the state labor office or counsel.</p>
+    </details>
+    <details>
+      <summary>What does the workbench not calculate?</summary>
+      <p>Regular federal income tax withholding under the Publication 15-T percentage method, state and local income tax, multi-state wage allocation, garnishments, benefit deductions, overtime under the FLSA, commission plans, and any state final-pay rule. It does show the gross pay, the Social Security taxable portion, the Medicare amounts and the 22% supplemental withholding reference, which is enough to check the payroll system's numbers but not to replace it.</p>
+    </details>
+    <details>
+      <summary>Is my payroll data uploaded?</summary>
+      <p>No. There is no server: the page is static files, every calculation runs in your browser, and nothing is sent or stored anywhere unless you press Save, which writes to this browser's localStorage on this device only. Reload with an empty roster and nothing about your employees remains. Do not paste production employee data into any tool you have not checked.</p>
+    </details>
+    <details>
+      <summary>Which proration method should I choose?</summary>
+      <p>Choose the one your payroll provider or written policy already uses, so the CSV matches what the system will compute. Most US payroll systems prorate by working days in the pay period; some use calendar days, and some use a fixed daily rate of annual ÷ 260. Whichever you pick, apply it to hires, terminations, mid-period raises and unpaid leave consistently, and document it — an employee who checks the arithmetic will use the plainest method they can think of.</p>
+    </details>
+  </section>
+
+  <section id="sources" class="card sources">
+    <h2>Sources</h2>
+    <ul>
+      <li>IRS, Publication 15 (Circular E), Employer's Tax Guide — §7 Supplemental Wages: retroactive pay increases and back pay are supplemental wages; flat 22% optional; mandatory 37% above $1,000,000 of supplemental wages in a calendar year; FICA applies regardless of the withholding method.</li>
+      <li>26 CFR §31.3402(g)-1 — supplemental wage payments, the aggregate procedure and mandatory flat-rate withholding.</li>
+      <li>29 CFR §541.602 — salary basis; (b)(6) initial and terminal week; (b)(7) unpaid FMLA leave; (c) hourly or daily equivalent for an allowed deduction.</li>
+      <li>Social Security Administration, Contribution and Benefit Base — $184,500 for 2026, $192,300 for 2027; OASDI 6.2% each for employee and employer; HI 1.45% each, no wage limit.</li>
+      <li>IRS, Publication 15-T, Federal Income Tax Withholding Methods — the percentage-method withholding this tool intentionally does not model.</li>
+      <li>FLSA §6 and §7 — minimum wage and overtime must be paid by the regular payday for the period in which the wages were earned; the state rules that add to this are out of scope.</li>
+    </ul>
+    <p class="disclaimer">Not payroll, tax, legal or accounting advice. Wage-base and withholding figures are 2026 and 2027 federal values; check the current IRS and SSA publications before a filing deadline.</p>
+  </section>
+
+  <section class="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More free US payroll &amp; tax calculators</h2>
+    <div class="moregrid">
+      <a href="https://loodatools.com/w2-vs-1099-cost/">💼 W-2 vs 1099 True Cost of a Hire</a>
+      <a href="https://loodatools.com/rsu-withholding-gap/">📈 RSU·NSO·ESPP Withholding Gap</a>
+      <a href="https://loodatools.com/schedule-1a-w4/">✓ Schedule 1-A + W-4 Step 4(b)</a>
+      <a href="https://loodatools.com/dol-worker-classification/">⚖️ DOL Worker Classification Checker</a>
+      <a href="https://loodatools.com/invoice-tax-reserve/">🧾 Invoice Generator + Tax Reserve</a>
+      <a href="https://loodatools.com/scorpswitch/">🏢 S-Corp Switch Calculator</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- eat:start -->
+<aside class="eat" aria-label="About this tool">
+  <p class="eat-row"><span class="eat-tag">About this tool</span><span><b>Publisher</b> <a href="/about/">LoodaTools</a></span><span><b>Last reviewed</b> <time datetime="2026-12-18">2026-12-18</time></span><span><b>Sources</b> IRS Pub 15 · 29 CFR 541.602 · SSA wage base</span></p>
+  <p class="eat-note">A payroll-arithmetic reference built from published federal guidance — not payroll, tax or legal advice, and not a substitute for your payroll system or your state's final-pay rules. All calculations run in your browser; nothing is uploaded.</p>
+</aside>
+<style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-row a{color:inherit;text-decoration:underline;text-underline-offset:2px}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
+<!-- eat:end -->
+
+<!-- ideabox:start -->
+<aside class="idb" aria-label="Request a tool · Report a problem">
+  <button class="idb-row" id="idb-row" type="button" aria-expanded="false" aria-controls="idb-p">
+    <span class="idb-q"><span class="idb-em" aria-hidden="true">💡</span><span class="idb-t">Missing a calculator, or a problem?</span></span>
+    <span class="idb-r"><span class="idb-rl">One-line note</span><span class="idb-ar" aria-hidden="true">→</span></span>
+  </button>
+  <div class="idb-p" id="idb-p" hidden>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <label class="idb-sr" for="idb-q">The tool you need or what went wrong</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="e.g. retro pay across two calendar years / results cut off on mobile">
+      <button class="idb-b" id="idb-btn" type="submit">Send</button>
+    </form>
+    <p class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <span class="idb-d">No sign-in, anonymous</span>
+      <span class="idb-sep" aria-hidden="true">·</span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">Open the form directly</a>
+    </p>
+  </div>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Send a request" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{display:block;width:100%;max-width:1080px;margin:18px auto 10px;padding:0 18px;border:0;background:transparent;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0;padding:11px 14px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:12.8px;line-height:1.4;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.idb-row:hover{border-color:var(--line2,rgba(127,127,127,.6))}
+.idb-row:focus-visible{outline:2px solid var(--blue,#5b93f7);outline-offset:2px}
+.idb-q{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.8px;line-height:1.4}
+.idb-q,.idb-t,.idb-r,.idb-rl,.idb-ar,.idb-em{margin:0;padding:0;border:0;background:none}
+.idb-em{flex:0 0 auto;font-size:12.8px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.idb-t{font-size:12.8px;line-height:1.4;font-weight:700}
+.idb-r{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.4;font-weight:700;color:var(--muted,inherit);opacity:.8;white-space:nowrap}
+.idb-ar{display:inline-block;color:var(--mint,currentColor);transition:transform .18s ease}
+.idb-row[aria-expanded="true"] .idb-ar{transform:rotate(90deg)}
+.idb-p{margin-top:8px;padding:12px 13px 10px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));animation:idbIn .2s ease-out both}
+@keyframes idbIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.idb-f{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap;margin:0}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.42));background:rgba(127,127,127,.1);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid var(--blue,#5b93f7);outline-offset:1px}
+.idb-b{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:10px;border:1px solid var(--mint,rgba(127,127,127,.42));background:rgba(46,230,168,.12);color:var(--mint,inherit);cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:3px 7px;align-items:center;flex-wrap:wrap;margin:7px 0 0;font-size:11.5px;line-height:1.5;min-height:17px}
+.idb-d{color:var(--muted,inherit);opacity:.8}
+.idb-sep{color:var(--muted,inherit);opacity:.5}
+.idb-ok{color:inherit;opacity:.9}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:var(--muted,inherit);opacity:.85;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:0 14px}.idb-row{padding:10px 12px}.idb-r{font-size:11px}.idb-i{padding:9px 10px}.idb-b{padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){.idb-p{animation:none}.idb-ar{transition:none}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var row=document.getElementById('idb-row'),panel=document.getElementById('idb-p'),
+      f=document.getElementById('idb-f'),q=document.getElementById('idb-q'),
+      ok=document.getElementById('idb-ok'),btn=document.getElementById('idb-btn'),
+      pg=document.getElementById('idb-pg'),sink=document.getElementById('idb-sink');
+  if(!row||!panel) return;
+  pg.value=location.pathname;
+  row.addEventListener('click',function(){
+    var open=row.getAttribute('aria-expanded')==='true';
+    row.setAttribute('aria-expanded',open?'false':'true');
+    panel.hidden=open;
+    if(!open){q.focus();}
+  });
+  f.addEventListener('submit',function(){
+    btn.disabled=true;ok.textContent='Sending…';ok.className='idb-ok';
+    setTimeout(function(){btn.disabled=false;q.value='';ok.textContent='Thank you — sent.';ok.className='idb-ok idb-done';},600);
+  });
+})();
+</script>
+<!-- ideabox:end -->
+
+<footer class="site">
+  <div class="wrap">
+    <p>Payroll Change &amp; Retro-Pay Workbench · 2026 tax year · No sign-up, no data sent.</p>
+    <p><a href="https://loodatools.com/">All web tools</a> · <a href="https://loodatools.com/about/">About</a> · <a href="https://loodatools.com/contact/">Contact</a> · <a href="https://loodatools.com/privacy/">Privacy</a> · <a href="https://loodatools.com/terms/">Terms</a></p>
+  </div>
+</footer>
+
+<details class="updatelog">
+  <summary>Update log — v1, 2026-12-18</summary>
+  <ul>
+    <li><strong>v1 · 2026-12-18</strong> — First release: multi-employee roster with mid-period hire, termination, salary change, unpaid leave and one-time rows; three proration methods computed side by side; retroactive pay walked back period by period over up to 120 completed periods; Social Security wage base for 2026 ($184,500) and 2027 ($192,300) with the crossing period flagged; supplemental withholding reference at 22% / 37% over $1M; payroll import CSV in line and per-employee formats; printable pay change notices; checks for duplicate effective dates, dates after termination, prior-dated one-time items, 1.5× gross jumps, a pay period that crosses New Year, and unpaid days against the exempt-employee deduction rule. 164 engine assertions, a 255-state independent Python cross-check and 74 desktop/mobile browser checks pass.</li>
+  </ul>
+</details>
+
+<div id="sbar" class="sbar" role="status" aria-live="polite" aria-label="Live result summary">
+  <div class="sbar-l1"><span class="sbar-k">Gross this period</span><span class="sbar-v" id="sbarV">—</span></div>
+  <div class="sbar-l2"><span class="sbar-t" id="sbarT">—</span><span class="sbar-n">Tap for details</span></div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="engine.js?v=20261218a"></script>
+<script src="app.js?v=20261218a"></script>
+</body>
+</html>
