@@ -45,7 +45,7 @@ input:focus,select:focus{outline:2px solid var(--acc-2);outline-offset:1px}
 .money span{color:var(--dim);font-size:14px}
 .money input{border:0;background:transparent;padding-left:6px}
 .money:focus-within{outline:2px solid var(--acc-2);outline-offset:1px}
-.readout{margin:0;min-height:42px;display:flex;align-items:center;padding:8px 12px;border:1px dashed var(--bd-2);border-radius:10px;
+.readout{margin:0;min-height:46px;display:flex;align-items:center;padding:9px 12px;border:1px dashed var(--bd-2);border-radius:10px;
   font-size:13px;line-height:1.45;color:var(--tx);font-variant-numeric:tabular-nums;background:rgba(10,19,34,.5)}
 .hint{font-size:12.3px;color:var(--dim-2);margin:6px 0 0;line-height:1.6}
 .hint strong{color:var(--dim)}

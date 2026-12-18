@@ -97,7 +97,7 @@
       makeEmployee({
         id: 'E-2087', name: 'Andre Silva', salary: 96000, hireDate: back(800), ytdGross: 72000,
         changes: [
-          { type: 'raise', date: back(45), salary: 100800, note: 'Promotion, effective ' + E.fmtDate(E.addDays(start, -45)), applied: false },
+          { type: 'raise', date: back(45), salary: 100800, note: 'Promotion', applied: false },
           { type: 'unpaid', date: at(3), end: at(4), note: 'Unpaid personal leave' }
         ]
       }),
@@ -669,8 +669,15 @@
   function noticeHtml(r) {
     var co = state.company || 'Payroll change notice';
     var rows = [];
-    if (r.hireDate) rows.push(['Hire', E.fmtDate(r.hireDate), 'Employment started (prorated from this date)', '—']);
-    if (r.termDate) rows.push(['Termination', E.fmtDate(r.termDate), 'Last day worked (paid through this date)', '—']);
+    var pStart = report.period.start, pEnd = report.period.end;
+    if (r.hireDate && r.hireDate.getTime() >= pStart.getTime() && r.hireDate.getTime() <= pEnd.getTime()) {
+      rows.push(['Hire', E.fmtDate(r.hireDate), 'Employment started — salary prorated from this date', 'prorated']);
+    }
+    if (r.termDate && r.termDate.getTime() >= pStart.getTime()) {
+      rows.push(['Termination', E.fmtDate(r.termDate), 'Last day worked — paid through this date', 'final pay']);
+    } else if (r.termDate) {
+      rows.push(['Termination', E.fmtDate(r.termDate), 'Last day worked (before this pay period)', '—']);
+    }
     (r.changeRows || []).forEach(function (c) {
       if (c.type === 'raise') {
         rows.push(['Salary change', E.fmtDate(c.date), 'New annual salary ' + money(c.salary) + (c.note ? ' — ' + c.note : ''), c.applied ? 'already paid' : 'effective']);
